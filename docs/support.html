@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サポート / Support — SoloRide Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Support &amp; FAQ</span>
+      <h1>SoloRide Trainer サポートページ</h1>
+      <p class="lead">使い方・センサー接続・不具合報告・ご要望はこちらをご案内しています。</p>
+      <nav>
+        <a class="btn btn-primary" href="https://github.com/yoshi2perth/solo-ride-trainer-support/issues/new/choose">不具合報告 / 要望を送る (GitHub Issues)</a>
+        <a class="btn" href="privacy.html">プライバシーポリシー / Privacy</a>
+        <a class="btn" href="index.html">ホーム / Home</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>日本語ガイド</h2>
+
+      <h3>1. はじめてのワークアウト</h3>
+      <ol>
+        <li>左上の <strong>FTP バッジ</strong> または歯車アイコンから <strong>設定</strong> を開き、FTP（W）・体重（kg）・最大心拍数（bpm）を入力します。</li>
+        <li><strong>センサー接続</strong> タブで「スキャン開始」をタップし、スマートトレーナー（FTMS）や心拍計（HRS）を接続します（初期状態では実機 Bluetooth 接続が優先されます）。</li>
+        <li>トレーナーが手元にない場合は、<strong>センサー接続</strong> タブで <strong>「デモモード（仮想センサーで試走）」を ON</strong> にすると、仮想センサーを使って全画面と計測・保存を体験できます。</li>
+      </ol>
+
+      <h3>2. ワークアウト中の操作</h3>
+      <ul>
+        <li><strong>負荷バイアス (-5% / +5%)</strong>：ワークアウト全体の目標パワーを 50%〜150% の範囲でリアルタイム調整できます。</li>
+        <li><strong>ERG ON / OFF</strong>：ERG ON で目標ワット数へ自動負荷制御、ERG OFF で自身のギア変速に合わせた自由走行に切り替わります。</li>
+        <li><strong>スキップ / 一時停止 / 終了</strong>：途中終了時も「保存して終了」で `.fit` ファイルと終了スクリーンショットを記録できます。</li>
+      </ul>
+
+      <h3>3. FIT 書き出しと JSON 読み込み</h3>
+      <ul>
+        <li><strong>FIT ファイル共有</strong>：履歴一覧や詳細画面から `.fit` ファイルを共有し、Strava アプリや「ファイル」アプリへ保存・アップロードできます。</li>
+        <li><strong>写真に保存</strong>：履歴詳細画面からワークアウト完了スクリーンショットを写真アプリへ保存できます。</li>
+        <li><strong>JSON インポート</strong>：一覧画面右上の <code>+</code> →「JSONファイルから読み込み」または「ファイル」アプリから本アプリへ `.json` を共有してワークアウトを追加できます。書式仕様は <a href="https://github.com/yoshi2perth/solo-ride-trainer-support#readme">README</a> をご覧ください。</li>
+      </ul>
+
+      <h3>4. よくある質問 (FAQ)</h3>
+      <ul>
+        <li><strong>Q. トレーナーがスキャンに出てこない</strong><br>他のアプリ（Zwift やメーカー公式アプリ等）が Bluetooth 接続を保持している場合は一度終了してからお試しください。iOS の設定で Bluetooth 権限が許可されていることもご確認ください。</li>
+        <li><strong>Q. iPhone の画面が縦にならない</strong><br>iPhone 版はハンドルやトレーナー前での視認性を重視し横画面専用としています（iPad は縦横両方に対応しています）。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>English Support Guide</h2>
+      <ul>
+        <li><strong>Getting Started</strong>: Open <strong>Settings</strong> to set your FTP, weight, and max heart rate. Under the Sensors tab, scan and connect your FTMS smart trainer and HRS heart rate monitor, or turn ON Demo Mode ("デモモード") to test workouts with virtual telemetry without hardware.</li>
+        <li><strong>Workout Controls</strong>: Adjust FTP bias (50%–150%), toggle ERG ON/OFF, pause/resume, or skip blocks anytime.</li>
+        <li><strong>Export &amp; Import</strong>: Share `.fit` files from History to Strava or Files, save completion screenshots to Photos, or import custom workouts from `.json` files.</li>
+        <li><strong>Feedback &amp; Bug Reports</strong>: Please open an issue on <a href="https://github.com/yoshi2perth/solo-ride-trainer-support/issues/new/choose">GitHub Issues</a> with your device model, iOS/iPadOS version, trainer model, and reproduction steps.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; SoloRide Trainer</p>
+    </footer>
+  </main>
+</body>
+</html>
