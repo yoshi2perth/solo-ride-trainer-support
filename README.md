@@ -4,9 +4,7 @@ Zwift 等の月額サブスクリプションに頼らず、ソロトレーニ�
 
 - サポート・使い方: https://yoshi2perth.github.io/solo-ride-trainer-support/support.html
 - プライバシーポリシー: https://yoshi2perth.github.io/solo-ride-trainer-support/privacy.html
-- 不具合報告・フィードバック: https://github.com/yoshi2perth/solo-ride-trainer-support/issues/new/choose
-
----
+- 不具合報告・フィードバック（ログイン不要）: https://docs.google.com/forms/d/e/1FAIpQLScef2aOcB_rFon2oj3RnEavyCDE18XQZjhD25uWah6xYIdPhA/viewform
 
 ---
 
