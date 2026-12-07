@@ -11,7 +11,7 @@
     <header>
       <span class="badge">Privacy Policy</span>
       <h1>SoloRide Trainer プライバシーポリシー</h1>
-      <p class="lead">最終更新日 / Last Updated: 2026年12月2日</p>
+      <p class="lead">最終更新日 / Last Updated: 2026年12月7日</p>
       <nav>
         <a class="btn" href="index.html">ホーム / Home</a>
         <a class="btn" href="support.html">サポート / Support</a>
@@ -22,14 +22,15 @@
       <h2>日本語 (Japanese)</h2>
 
       <h3>1. 収集するデータについて</h3>
-      <p><strong>SoloRide Trainer</strong> は、お客様の個人データ、位置情報、解析データ、広告識別子などを<strong>一切収集、追跡、外部サーバーへ送信しません</strong>。アカウント登録も不要です。</p>
+      <p><strong>SoloRide Trainer</strong> は、開発者がお客様の個人データ、位置情報、解析データ、広告識別子などを<strong>収集、追跡、販売することは一切ありません</strong>。アカウント登録も不要で、すべてのトレーニング機能を無料でご利用いただけます。</p>
 
       <h3>2. 端末内に保存されるデータ</h3>
-      <p>アプリで入力または計測された以下のデータは、お客様の端末内（SwiftData、UserDefaults、アプリ内 Documents フォルダ）にのみ保存されます。</p>
+      <p>アプリで入力または計測された以下のデータは、お客様の端末内（SwiftData、UserDefaults、アプリ内 Documents フォルダ、および iOS Keychain）にのみ保存されます。</p>
       <ul>
         <li>ユーザー設定（FTP、体重、最大心拍数、センサー設定など）</li>
         <li>作成したワークアウトメニューおよび JSON から読み込んだメニュー</li>
         <li>トレーニング履歴、パワー／ケイデンス／心拍数／仮想速度・距離の計測記録、`.fit` ファイル、およびワークアウト終了時のスクリーンショット画像</li>
+        <li>Strava 連携（任意）を有効にした場合の OAuth 認証トークン（iOS Keychain に暗号化して保存）</li>
       </ul>
 
       <h3>3. 使用する端末の権限と用途</h3>
@@ -38,13 +39,21 @@
         <li><strong>写真ライブラリ（追加のみ）</strong>：ユーザーが履歴詳細画面で「写真に保存」をタップした際に、ワークアウト終了時のスクリーンショット画像を写真アプリへ保存するためだけに使用します。既存の写真の読み取りは行いません。</li>
       </ul>
 
-      <h3>4. ユーザー操作による共有・読み込み</h3>
+      <h3>4. Strava 連携（任意・出力専用機能）</h3>
+      <p>設定画面からお客様自身が明示的に「Connect with Strava」を実行した場合にのみ、ワークアウト完了時の `.fit` ファイル自動アップロードおよび履歴からの手動再アップロードを利用できます。</p>
+      <ul>
+        <li><strong>出力専用設計</strong>：Strava へアクティビティを書き込む権限（<code>activity:write</code>）のみを要求し、過去の Strava アクティビティの読み取りや AI 学習等への利用は一切行いません。</li>
+        <li><strong>OAuth 中継サーバー</strong>：Strava のクライアントシークレットをアプリ内に保持しないため、OAuth 認証コード交換およびトークンリフレッシュ時に限りステートレスな専用中継サーバー（Cloudflare Workers）を経由します。中継サーバーはトークン・個人情報・ワークアウトデータを保存またはログ記録しません。</li>
+        <li><strong>直接アップロードと解除</strong>：`.fit` ファイルは中継サーバーを経由せず端末から Strava API へ直接送信されます。設定画面からいつでも「連携を解除」して端末内 Keychain のトークンを削除できます。</li>
+      </ul>
+
+      <h3>5. ユーザー操作による共有・読み込み</h3>
       <p>`.fit` ファイルやスクリーンショット画像の共有、および `.json` ワークアウトファイルの読み込みは、お客様自身が iOS の共有シートやファイル選択画面を操作した場合にのみ実行されます。</p>
 
-      <h3>5. 第三者への提供・解析ツール</h3>
-      <p>サードパーティ製の広告 SDK やアクセス解析 SDK は組み込んでおらず、開発者や第三者へデータが共有されることはありません。</p>
+      <h3>6. 第三者への提供・解析ツール</h3>
+      <p>サードパーティ製の広告 SDK やアクセス解析 SDK は組み込んでおらず、開発者や第三者へ広告・解析目的でデータが共有されることはありません。Strava 連携を有効にした場合の Strava 上のデータ取り扱いは、Strava 社のプライバシーポリシーに従います。</p>
 
-      <h3>6. お問い合わせ</h3>
+      <h3>7. お問い合わせ</h3>
       <p>本ポリシーに関するご質問は、<a href="https://docs.google.com/forms/d/e/1FAIpQLScef2aOcB_rFon2oj3RnEavyCDE18XQZjhD25uWah6xYIdPhA/viewform">お問い合わせフォーム（Google フォーム）</a>よりご連絡ください。フォームに返信先メールアドレスをご入力いただいた場合は、お問い合わせへの返信目的にのみ使用します。</p>
     </section>
 
@@ -52,10 +61,10 @@
       <h2>English</h2>
 
       <h3>1. Data Collection</h3>
-      <p><strong>SoloRide Trainer</strong> does <strong>not</strong> collect, track, or transmit your personal data, analytics, advertising identifiers, or location data to any external server. No user account is required.</p>
+      <p><strong>SoloRide Trainer</strong> does <strong>not</strong> collect, track, or sell your personal data, analytics, advertising identifiers, or location data. No app account is required and all training features are provided free of charge.</p>
 
       <h3>2. On-Device Data Storage</h3>
-      <p>All app data—including your profile settings (FTP, weight, maximum heart rate), custom workouts, ride history, `.fit` activity files, and workout completion screenshots—is stored strictly locally on your device.</p>
+      <p>All app data—including your profile settings (FTP, weight, maximum heart rate), custom workouts, ride history, `.fit` activity files, and workout completion screenshots—is stored locally on your device. If you choose to connect your Strava account, your Strava OAuth tokens are stored encrypted in the iOS Keychain on your device.</p>
 
       <h3>3. Device Permissions</h3>
       <ul>
@@ -63,13 +72,21 @@
         <li><strong>Photo Library (Add-Only)</strong>: Used only when you tap "Save to Photos" to export your workout summary screenshot to Apple Photos. The app never reads your existing photo library.</li>
       </ul>
 
-      <h3>4. User-Initiated Sharing and Import</h3>
+      <h3>4. Strava Integration (Optional, Upload-Only)</h3>
+      <p>If you explicitly tap "Connect with Strava" in Settings, the app can automatically upload finished `.fit` workouts to Strava or let you manually re-upload from History.</p>
+      <ul>
+        <li><strong>Upload-Only Scope</strong>: The app requests only the <code>activity:write</code> scope and never reads your existing Strava activities or uses your data for AI training.</li>
+        <li><strong>Stateless OAuth Proxy</strong>: To keep the Strava client secret out of the iOS binary, OAuth code exchange and token refresh requests pass through a minimal stateless proxy (Cloudflare Workers) that neither stores nor logs your tokens, personal info, or workout data.</li>
+        <li><strong>Direct Upload &amp; Disconnect</strong>: `.fit` files are uploaded directly from your device to the Strava API without passing through the proxy. You can disconnect anytime in Settings to delete stored tokens from the Keychain.</li>
+      </ul>
+
+      <h3>5. User-Initiated Sharing and Import</h3>
       <p>Exporting `.fit` files or screenshots and importing `.json` workout definitions occur exclusively at your explicit action via the standard iOS Share Sheet or Files picker.</p>
 
-      <h3>5. Third-Party Services</h3>
-      <p>The app contains no third-party advertising, analytics, or tracking SDKs.</p>
+      <h3>6. Third-Party Services</h3>
+      <p>The app contains no third-party advertising, analytics, or tracking SDKs. When you optionally enable Strava integration, workouts uploaded to Strava are governed by Strava's Privacy Policy.</p>
 
-      <h3>6. Contact</h3>
+      <h3>7. Contact</h3>
       <p>If you have any questions regarding this privacy policy, please contact us via the <a href="https://docs.google.com/forms/d/e/1FAIpQLScef2aOcB_rFon2oj3RnEavyCDE18XQZjhD25uWah6xYIdPhA/viewform">Contact Form</a>. Any email address you optionally enter in the inquiry form is used solely to reply to your inquiry.</p>
     </section>
 

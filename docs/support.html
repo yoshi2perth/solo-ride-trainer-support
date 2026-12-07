@@ -32,13 +32,15 @@
       <h3>2. ワークアウト中の操作</h3>
       <ul>
         <li><strong>負荷バイアス (-5% / +5%)</strong>：ワークアウト全体の目標パワーを 50%〜150% の範囲でリアルタイム調整できます。</li>
-        <li><strong>ERG ON / OFF</strong>：ERG ON で目標ワット数へ自動負荷制御、ERG OFF で自身のギア変速に合わせた自由走行に切り替わります。</li>
+        <li><strong>ERG ON / OFF</strong>：意図しない負荷固定を防ぐため、ワークアウト画面を開いた直後は常に <strong>ERG OFF</strong> で開始します。画面下部の ERG アイコンをタップすると、走行中でも ERG ON（目標ワット数へ自動負荷制御）と ERG OFF（自身のギア変速に合わせた自由走行）をいつでも切り替えられます。</li>
+        <li><strong>現在時刻と残り時間表示</strong>：画面右上に「区間残り」「経過」「全体残り」とあわせて<strong>現在時刻（<code>HH:mm</code>）</strong>がリアルタイム表示されます。</li>
         <li><strong>スキップ / 一時停止 / 終了</strong>：途中終了時も「保存して終了」で `.fit` ファイルと終了スクリーンショットを記録できます。</li>
       </ul>
 
-      <h3>3. FIT 書き出しと JSON 読み込み</h3>
+      <h3>3. Strava 連携・FIT 書き出しと JSON 読み込み</h3>
       <ul>
-        <li><strong>FIT ファイル共有</strong>：履歴一覧や詳細画面から <code>.fit</code> ファイルを「ファイル」アプリ等へ保存・共有でき、Strava（Web 版 <code>strava.com/upload/select</code>）や Garmin Connect / Intervals.icu 等へ手動アップロードできます。</li>
+        <li><strong>Strava 自動アップロード（無料・出力専用）</strong>：設定画面（プロフィールタブ）の「Strava 連携」から「Connect with Strava」で連携すると、ワークアウト完了時に <code>.fit</code> ファイルを自動で Strava へアップロードできます（自動アップロードの ON/OFF 切替、履歴画面からの手動アップロード・再アップロードにも対応）。</li>
+        <li><strong>FIT ファイル共有</strong>：履歴一覧や詳細画面から <code>.fit</code> ファイルを「ファイル」アプリ等へ保存・共有でき、Garmin Connect や Intervals.icu 等へも手動アップロードできます。</li>
         <li><strong>写真に保存</strong>：履歴詳細画面からワークアウト完了スクリーンショットを写真アプリへ保存できます。</li>
         <li><strong>JSON インポート</strong>：一覧画面右上の <code>+</code> →「JSONファイルから読み込み」または「ファイル」アプリから本アプリへ `.json` を共有してワークアウトを追加できます。書式仕様は <a href="https://github.com/yoshi2perth/solo-ride-trainer-support#readme">README</a> をご覧ください。</li>
       </ul>
@@ -54,8 +56,8 @@
       <h2>English Support Guide</h2>
       <ul>
         <li><strong>Getting Started</strong>: Open <strong>Settings</strong> to set your FTP, weight, and max heart rate. Under the Sensors tab, scan and connect your FTMS smart trainer and HRS heart rate monitor, or turn ON Demo Mode ("デモモード") to test workouts with virtual telemetry without hardware.</li>
-        <li><strong>Workout Controls</strong>: Adjust FTP bias (50%–150%), toggle ERG ON/OFF, pause/resume, or skip blocks anytime.</li>
-        <li><strong>Export &amp; Import</strong>: Save or share <code>.fit</code> files from History via Files (for manual upload to Strava Web, Garmin Connect, Intervals.icu, etc.), save completion screenshots to Photos, or import custom workouts from <code>.json</code> files.</li>
+        <li><strong>Workout Controls</strong>: Adjust FTP bias (50%–150%), pause/resume, or skip blocks anytime. For safety before starting, ERG mode always starts <strong>OFF</strong> when opening the workout player—tap the ERG button in the bottom control bar anytime to toggle ERG ON/OFF. The top-right header also shows the current clock time (<code>HH:mm</code>) alongside remaining and elapsed timers.</li>
+        <li><strong>Strava Auto-Upload &amp; Export/Import</strong>: Optionally connect your Strava account under Settings → Profile (upload-only, free) to automatically upload <code>.fit</code> rides on completion or retry manually from History. You can also share <code>.fit</code> files via Files, save completion screenshots to Photos, or import custom workouts from <code>.json</code> files.</li>
         <li><strong>Feedback &amp; Bug Reports</strong>: Please send us your feedback via the <a href="https://docs.google.com/forms/d/e/1FAIpQLScef2aOcB_rFon2oj3RnEavyCDE18XQZjhD25uWah6xYIdPhA/viewform">Contact Form (no sign-in required)</a> or open an issue on <a href="https://github.com/yoshi2perth/solo-ride-trainer-support/issues">GitHub Issues</a> with your device model, iOS/iPadOS version, trainer model, and reproduction steps.</li>
       </ul>
     </section>
