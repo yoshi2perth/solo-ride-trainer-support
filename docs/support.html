@@ -24,9 +24,10 @@
 
       <h3>1. はじめてのワークアウト</h3>
       <ol>
-        <li>左上の <strong>FTP バッジ</strong> または歯車アイコンから <strong>設定</strong> を開き、FTP（W）・体重（kg）・最大心拍数（bpm）を入力します。</li>
+        <li>Home 画面の <strong>設定</strong>（または画面右上の <strong>FTP バッジ</strong>）を開き、FTP（W）・体重（kg）・最大心拍数（bpm）を入力します。</li>
         <li><strong>センサー接続</strong> タブで「スキャン開始」をタップし、スマートトレーナー（FTMS）や心拍計（HRS）を接続します（初期状態では実機 Bluetooth 接続が優先されます）。一度接続した機器は記憶され、次回起動時やアプリ復帰時に自動で再接続を試行します（設定画面の「再接続」「記憶を削除」で手動操作も可能です）。</li>
         <li>トレーナーが手元にない場合は、<strong>センサー接続</strong> タブで <strong>「デモモード（仮想センサーで試走）」を ON</strong> にすると、仮想センサーを使って全画面と計測・保存を体験できます。</li>
+        <li>Home 画面から <strong>ワークアウト</strong> を選んでメニューを開始します（<strong>フリーライド</strong> は現在 Coming Soon 表示です）。各画面の左上にあるホームアイコンから、いつでも Home 画面へ戻れます。</li>
       </ol>
 
       <h3>2. ワークアウト中の操作</h3>
@@ -34,15 +35,15 @@
         <li><strong>負荷バイアス (-5% / +5%)</strong>：ワークアウト全体の目標パワーを 50%〜150% の範囲でリアルタイム調整できます。</li>
         <li><strong>ERG ON / OFF・安全な目標パワー制御</strong>：開始直後は常に <strong>ERG OFF</strong> で開始します。画面下部の ERG アイコンをタップすると、走行中でも ERG ON（目標ワット数へ自動負荷制御）と ERG OFF（自身のギア変速に合わせた自由走行）をいつでも切り替えられます。FTMS 目標パワーはワークアウト実行中かつ ERG ON の間のみ送信され、一時停止・終了時には Reset を送信して自然な負荷へ戻ります（実機モードでトレーナー未接続のまま開始しようとした場合は確認ダイアログからセンサー設定を開けます）。</li>
         <li><strong>現在時刻と残り時間・一時停止表示</strong>：画面右上に「区間残り」「全体残り」「経過」とあわせて<strong>現在時刻（<code>HH:mm</code>）</strong>がリアルタイム表示されます。一時停止中はパワーカードにオレンジ色で「停止中」を大きく表示し、区間切替サウンドの ON/OFF も画面下部の操作バーから切り替えられます。</li>
-        <li><strong>自動一時停止 / 自動再開・スキップ / 終了</strong>：ワークアウト中にパワー 0W が 3 秒連続すると自動で一時停止（パワーカードにオレンジ色で「停止中」を大きく表示）し、1W 以上が 3 秒連続すると自動で再開します。手動の停止ボタンをなくし、スキップと途中終了（「保存して終了」で `.fit` ファイルと終了スクリーンショットを記録）のみに整理しています。</li>
+        <li><strong>自動一時停止 / 自動再開・スキップ / 終了</strong>：ワークアウト中にパワー 0W が 3 秒連続すると自動で一時停止（パワーカードにオレンジ色で「停止中」を大きく表示）し、1W 以上が 3 秒連続すると自動で再開します。手動の停止ボタンをなくし、スキップと途中終了（「保存して終了」で <code>.fit</code> ファイルと終了スクリーンショットを記録）のみに整理しています。</li>
       </ul>
 
       <h3>3. Strava 連携・FIT 書き出しと JSON 読み込み</h3>
       <ul>
-        <li><strong>Strava 自動アップロード（無料・出力専用）</strong>：設定画面（プロフィールタブ）の「Strava 連携」から「Connect with Strava」で連携すると、ワークアウト完了時に <code>.fit</code> ファイルを自動で Strava へアップロードできます（自動アップロードの ON/OFF 切替、履歴画面からの手動アップロード・再アップロード、アクティビティ名への「<code>SoloRideTrainer - </code>」自動付与の ON/OFF 切替にも対応）。</li>
+        <li><strong>Strava 自動アップロード（無料・出力専用）</strong>：設定画面（プロフィールタブ）の「Strava 連携」から「Connect with Strava」で連携すると、ワークアウト完了時に <code>.fit</code> ファイルを自動で Strava へアップロードできます（自動アップロードの ON/OFF 切替、履歴画面からの手動アップロード・再アップロード、アクティビティ名への「<code>SoloRideTrainer - </code>」自動付与の ON/OFF 切替にも対応）。一時停止・再開のタイマーイベントとローカルタイムゾーンの時刻情報も <code>.fit</code> へ出力されるため、一時停止中の時間は Strava の移動時間・平均パワー・平均速度から除外され、開始時刻も現地時刻で正しく表示されます。</li>
         <li><strong>FIT ファイル共有</strong>：履歴一覧や詳細画面から <code>.fit</code> ファイルを「ファイル」アプリ等へ保存・共有でき、Garmin Connect や Intervals.icu 等へも手動アップロードできます。</li>
         <li><strong>写真に保存</strong>：履歴詳細画面からワークアウト完了スクリーンショットを写真アプリへ保存できます。</li>
-        <li><strong>JSON インポート</strong>：一覧画面右上の <code>+</code> →「JSONファイルから読み込み」または「ファイル」アプリから本アプリへ `.json` を共有してワークアウトを追加できます。書式仕様は <a href="https://github.com/yoshi2perth/solo-ride-trainer-support#readme">README</a> をご覧ください。</li>
+        <li><strong>JSON インポート</strong>：ワークアウト一覧画面の最下部にある「ワークアウトを追加」→「JSONファイルから読み込み」または「ファイル」アプリから本アプリへ <code>.json</code> を共有してワークアウトを追加できます。書式仕様は <a href="https://github.com/yoshi2perth/solo-ride-trainer-support#readme">README</a> をご覧ください。</li>
       </ul>
 
       <h3>4. よくある質問 (FAQ)</h3>
@@ -55,9 +56,9 @@
     <section class="card">
       <h2>English Support Guide</h2>
       <ul>
-        <li><strong>Getting Started</strong>: Open <strong>Settings</strong> to set your FTP, weight, and max heart rate. Under the Sensors tab, scan and connect your FTMS smart trainer and HRS heart rate monitor, or turn ON Demo Mode ("デモモード") to test workouts with virtual telemetry without hardware. Previously connected BLE sensors are remembered and automatically reconnected on launch/foreground (with manual Reconnect / Forget controls in Settings).</li>
+        <li><strong>Getting Started</strong>: Launch onto the <strong>Home screen</strong> with quick access to Workouts, History, Settings, and Free Ride (Coming Soon). Open <strong>Settings</strong> (or tap the top-right FTP/sensor badge) to set your FTP, weight, and max heart rate. Under the Sensors tab, scan and connect your FTMS smart trainer and HRS heart rate monitor, or turn ON Demo Mode ("デモモード") to test workouts with virtual telemetry without hardware. Previously connected BLE sensors are remembered and automatically reconnected on launch/foreground (with manual Reconnect / Forget controls in Settings). Use the top-left Home icon on child screens to return to Home anytime.</li>
         <li><strong>Workout Controls</strong>: Supports both portrait and landscape orientations on iPhone and iPad. Adjust FTP bias (50%–150%), toggle interval cue sounds from the bottom control bar, skip blocks, or finish anytime. Workouts automatically pause after 3 consecutive seconds at 0W (highlighting an orange "停止中" status on the power card) and automatically resume after 3 consecutive seconds at 1W or higher. ERG mode always starts <strong>OFF</strong> when opening the workout player, and FTMS target power is sent strictly while actively running with ERG ON (with Stop/Pause and Reset sent on pause or finish). When Demo Mode is OFF and no trainer is connected, tapping Start prompts you to open Sensor Settings or proceed anyway. The top-right header shows timers in order of block remaining, total remaining, elapsed, and current clock time (<code>HH:mm</code>).</li>
-        <li><strong>Strava Auto-Upload &amp; Export/Import</strong>: Optionally connect your Strava account under Settings → Profile (upload-only, free) to automatically upload <code>.fit</code> rides on completion or retry manually from History, with a toggle to prepend <code>SoloRideTrainer - </code> to uploaded Strava activity titles. You can also share <code>.fit</code> files via Files, save completion screenshots to Photos, or import custom workouts from <code>.json</code> files.</li>
+        <li><strong>Strava Auto-Upload &amp; Export/Import</strong>: Optionally connect your Strava account under Settings → Profile (upload-only, free) to automatically upload <code>.fit</code> rides on completion or retry manually from History, with a toggle to prepend <code>SoloRideTrainer - </code> to uploaded Strava activity titles. Exported <code>.fit</code> files include timer pause/resume events and local timezone timestamps, so paused time is excluded from Strava moving time and averages and start times display in your local timezone. You can also share <code>.fit</code> files via Files, save completion screenshots to Photos, or import custom workouts from <code>.json</code> files via "ワークアウトを追加" at the bottom of the Workout List or by sharing from Files.</li>
         <li><strong>Feedback &amp; Bug Reports</strong>: Please send us your feedback via the <a href="https://docs.google.com/forms/d/e/1FAIpQLScef2aOcB_rFon2oj3RnEavyCDE18XQZjhD25uWah6xYIdPhA/viewform">Contact Form (no sign-in required)</a> or open an issue on <a href="https://github.com/yoshi2perth/solo-ride-trainer-support/issues">GitHub Issues</a> with your device model, iOS/iPadOS version, trainer model, and reproduction steps.</li>
       </ul>
     </section>
